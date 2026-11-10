@@ -52,7 +52,7 @@ class DWI_base(ProcessingModule):
         # create Partials to avoid repeating arguments in each job step:
         PipeJobPartial = partial(PipeJob, basepaths=self.basepaths, moduleName=self.moduleName)
         SchedulerPartial = partial(Scheduler.Scheduler, cpusPerTask=2, cpusTotal=self.inputArgs.ncores,
-                                   memPerCPU=3, minimumMemPerNode=4, partition=self.inputArgs.partition)
+                                   memPerCPU=2, minimumMemPerNode=4, partition=self.inputArgs.partition)
 
         # self.dwi_base_mergeMif = PipeJobPartial(name="dwi_base_mergeMif", job=SchedulerPartial(
         #     taskList=[MRCONVERTTOMIF(inputImage=session.subjectPaths.dwi.bids.dwi.getImagepath(),
@@ -458,7 +458,7 @@ class DWI_dti_wmh(ProcessingModule):
         # create Partials to avoid repeating arguments in each job step:
         PipeJobPartial = partial(PipeJob, basepaths=self.basepaths, moduleName=self.moduleName)
         SchedulerPartial = partial(Scheduler.Scheduler, cpusPerTask=2, cpusTotal=self.inputArgs.ncores,
-                                   memPerCPU=3, minimumMemPerNode=4, partition=self.inputArgs.partition)
+                                   memPerCPU=2, minimumMemPerNode=4, partition=self.inputArgs.partition)
 
         self.dti_wmh_fromFLair_WMH = PipeJobPartial(name="dti_wmh_fromFLair_WMH", job=SchedulerPartial(
             taskList=[AntsApplyTransforms(input=session.subjectPaths.flair.bids_processed.WMHMask,
@@ -523,7 +523,7 @@ class DWI_msmt(ProcessingModule):
         # create Partials to avoid repeating arguments in each job step:
         PipeJobPartial = partial(PipeJob, basepaths=self.basepaths, moduleName=self.moduleName)
         SchedulerPartial = partial(Scheduler.Scheduler, cpusPerTask=2, cpusTotal=self.inputArgs.ncores,
-                                   memPerCPU=3, minimumMemPerNode=4, partition=self.inputArgs.partition)
+                                   memPerCPU=2, minimumMemPerNode=4, partition=self.inputArgs.partition)
 
         self.dti_msmt_fromMEGRE_chiDiamagnetic = PipeJobPartial(name="dti_msmt_fromMEGRE_chiDiamagnetic", job=SchedulerPartial(
             taskList=[AntsApplyTransforms(input=session.subjectPaths.megre.bids_processed.chiDiamagnetic,
