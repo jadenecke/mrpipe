@@ -4,10 +4,12 @@ from mrpipe.meta.PathClass import Path
 import os
 import json
 
+from mrpipe.modalityModules.Modalities import Modalities
+
 logger = LoggerModule.Logger()
 
 class ImageWithSideCar():
-    def __init__(self, imagePath: Path, jsonPath: Path, shouldExist=False, cleanup=False):
+    def __init__(self, imagePath: Path, jsonPath: Path, modality:str, shouldExist=False, cleanup=False):
         if isinstance(imagePath, str):
             imagePath = Path(imagePath, shouldExist=shouldExist, cleanup=cleanup)
         if isinstance(jsonPath, str):
@@ -16,6 +18,7 @@ class ImageWithSideCar():
             logger.error(f"ImagePath and jsonPath must be of type Path, but are {type(imagePath)} and {type(jsonPath)}")
         self.imagePath = imagePath
         self.jsonPath = jsonPath
+        self.modality = modality
         self.attributes = {}
         self.attributesLoaded = False
         self.jsonCorrupted = False
@@ -65,6 +68,18 @@ class ImageWithSideCar():
                 logger.warning(f"Attribute {name} not found in class. Returning None.")
             return None
 
+    def hasAttribute(self, name):
+        if not self.attributesLoaded:
+            loadingResult = self._loadAttributesFromJson()
+            if not loadingResult:
+                logger.error(f"Error while trying to read json file. Maybe it does not exist or is not valid json: {self.jsonPath}; Returning None.")
+                return None
+        if self.jsonCorrupted:
+            logger.info(f"Json file is corrupted, returning None.")
+            return None
+        if name in self.attributes:
+            return True
+        return False
 
     @staticmethod
     def getAttributeFromJson(jsonPath, attributeName):

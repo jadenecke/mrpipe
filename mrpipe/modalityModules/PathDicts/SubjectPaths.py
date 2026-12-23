@@ -16,6 +16,7 @@ from mrpipe.modalityModules.PathDicts.PETMK6240Paths import PathDictPETMK6240
 from mrpipe.modalityModules.PathDicts.PETFMMPaths import PathDictPETFMM
 from mrpipe.modalityModules.PathDicts.PETFDGPaths import PathDictPETFDG
 from mrpipe.modalityModules.PathDicts.DWIPaths import PathDictDWI
+from mrpipe.modalityModules.PathDicts.RSFMRIPaths import PathDictRSFMRI
 logger = LoggerModule.Logger()
 
 class SubjectPaths(PathCollection):
@@ -35,6 +36,7 @@ class SubjectPaths(PathCollection):
         self.pet_pib: Optional[PathDictPETPIB] = None
         self.pet_fdg: Optional[PathDictPETFDG] = None
         self.dwi: Optional[PathDictDWI] = None
+        self.rsfmri: Optional[PathDictRSFMRI] = None
 
     def checkPathsConfigured(self, modalityName: str) -> bool:
         if modalityName not in Modalities().modalityNames():
@@ -85,4 +87,7 @@ class SubjectPaths(PathCollection):
 
     def setDWI(self, sub, ses, basepaths: PathBase, **kwargs):
         self.dwi = PathDictDWI(sub=sub, ses=ses, basepaths=basepaths, **kwargs).verify()
+
+    def setRSFRMI(self, sub, ses, basepaths: PathBase, **kwargs):
+        self.rsfmri = PathDictRSFMRI(sub=sub, ses=ses, basepaths=basepaths, **kwargs).verify()
 

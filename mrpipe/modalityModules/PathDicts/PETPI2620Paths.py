@@ -28,7 +28,7 @@ class PathDictPETPI2620(PathCollection):
                                      fileExtensionGlob=".json"
                                      )
 
-            self.PETPI2620 = ImageWithSideCar(imagePath=PETPI2620File, jsonPath=jsonFile)
+            self.PETPI2620 = ImageWithSideCar(imagePath=PETPI2620File, jsonPath=jsonFile, modality="pet_pi2620")
 
 
     class Bids_processed(PathCollection):

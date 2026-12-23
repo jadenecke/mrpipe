@@ -78,6 +78,11 @@ class Subject:
                 session.subjectPaths.setDWI(sub=self.id, ses=session.name, basepaths=basePaths,
                                                   basedir=session.modalities.dwi, inputArgs=self.inputArgs)
 
+            if session.modalities.rsfmri:
+                logger.info(f"Configuring RS-FMRI Paths for session {session}")
+                session.subjectPaths.setRSFRMI(sub=self.id, ses=session.name, basepaths=basePaths,
+                                                  basedir=session.modalities.rsfmri, inputArgs=self.inputArgs)
+
             session.pathsConfigured = True
 
 

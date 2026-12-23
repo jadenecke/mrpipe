@@ -32,7 +32,7 @@ class PathDictT1w(PathCollection):
                                      fileExtensionGlob=".json"
                                      )
 
-            self.T1w = ImageWithSideCar(imagePath = T1wFile, jsonPath = jsonFile)
+            self.T1w = ImageWithSideCar(imagePath = T1wFile, jsonPath = jsonFile, modality="T1w")
 
 
     class Bids_processed(PathCollection):

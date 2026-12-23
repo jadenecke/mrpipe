@@ -132,6 +132,25 @@ def inputParser():
                        help='Minimum number of directions for DWI images to be processed. This can be used to exclude very old diffusion protocols, but also it assures that wrongly configured sessions (in bids directory) with only the reverse phase encoding scan is not identified as main image. Therefore, never set this to a lower number than the number of directions recorded for reverse phase encoding (anything above 12 should be save, currently)')
 
     # ------------------------------------------------------------------
+    # rsfMRI
+    # ------------------------------------------------------------------
+
+    g_rsfmri = parser.add_argument_group("rsfMRI options",
+                                      "Shells, gaussians, and other diffusion drama.")
+    g_rsfmri.add_argument('--rsfmri_minTime', dest='rsfmri_minTime', type=check_positive, default=5,
+                       help='Minium amount of time in minutes that a rs-fMRI scan must cover to be processed (raw, before motion censoring, i.e. motion scrubbing).')
+    g_rsfmri.add_argument('--rsfmri_maxTR', dest='rsfmri_maxTR', type=check_positive, default=3.5,
+                          help='Maximum TR time in seconds that a rs-fMRI scan must have to be processed.')
+    g_rsfmri.add_argument('--rsfmri_minFrames', dest='rsfmri_minFrames', type=check_positive, default=2,
+                          help='Minimum number for frames that a rs-fMRI scan must have to be processed.')
+    g_rsfmri.add_argument('--rsfmri_FDThresh', dest='rsfmri_FDThresh', type=check_positive, default=0.5,
+                          help='Maximal Framewise displacement threshold. Frames higher than the threshold are censored in an -1/0/+1/+2 fashion by setting them to 0')
+    g_rsfmri.add_argument('--rsfmri_mandatoryFieldmap', dest='rsfmri_mandatoryFieldmap', action='store_true',
+                       help='Only performs rs-fMRI processing if an accompanying fieldmap is present (not implemented yet).')
+    g_rsfmri.add_argument('--rsfmri_mandatoryFrameTimes', dest='rsfmri_mandatoryFrameTimes', action='store_true',
+                          help='Only performs rs-fMRI processing if frame times are know from the json side-car.')
+
+    # ------------------------------------------------------------------
     # Output / processing
     # ------------------------------------------------------------------
     g_out = parser.add_argument_group("Output and processing")

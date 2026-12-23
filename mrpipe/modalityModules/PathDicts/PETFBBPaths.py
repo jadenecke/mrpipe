@@ -29,7 +29,7 @@ class PathDictPETFBB(PathCollection):
                                      fileExtensionGlob=".json"
                                      )
 
-            self.PETFBB = ImageWithSideCar(imagePath=PETFBBFile, jsonPath=jsonFile)
+            self.PETFBB = ImageWithSideCar(imagePath=PETFBBFile, jsonPath=jsonFile, modality="pet_fbb")
 
 
     class Bids_processed(PathCollection):

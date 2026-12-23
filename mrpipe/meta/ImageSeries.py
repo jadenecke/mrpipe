@@ -82,8 +82,8 @@ class MEGRE():
                     f.write(str(self.inputDirectory) + ", File number of magnitude and phase and json files do not match." + "\n")
                 self._magnitudePaths = self._magnitudeJsonPaths = self._phasePaths = self._phaseJsonPaths = None
                 return
-            self.magnitude: List[ImageWithSideCar] = [ImageWithSideCar(imagePath=fp, jsonPath=jp) for fp, jp in zip(self._magnitudePaths, self._magnitudeJsonPaths)]
-            self.phase: List[ImageWithSideCar] = [ImageWithSideCar(imagePath=fp, jsonPath=jp) for fp, jp in zip(self._phasePaths, self._phaseJsonPaths)]
+            self.magnitude: List[ImageWithSideCar] = [ImageWithSideCar(imagePath=fp, jsonPath=jp, modality="megre") for fp, jp in zip(self._magnitudePaths, self._magnitudeJsonPaths)]
+            self.phase: List[ImageWithSideCar] = [ImageWithSideCar(imagePath=fp, jsonPath=jp, modality="megre") for fp, jp in zip(self._phasePaths, self._phaseJsonPaths)]
             self.echoNumber = len(self.magnitude)
             self.echoTimes = [mag.getAttribute("EchoTime") for mag in self.magnitude]
             if self.echoNumber is None or self.echoTimes is None:
@@ -106,8 +106,8 @@ class MEGRE():
                     f.write(str(self.inputDirectory) + ", File number of real and imaginary and json files do not match." + "\n")
                 self._realPaths = self._realJsonPaths = self._imaginaryPaths = self._imaginaryJsonPaths = None
                 return
-            self.real: List[ImageWithSideCar] = [ImageWithSideCar(imagePath=fp, jsonPath=jp) for fp, jp in zip(self._realPaths, self._realJsonPaths)]
-            self.imaginary: List[ImageWithSideCar] = [ImageWithSideCar(imagePath=fp, jsonPath=jp) for fp, jp in zip(self._imaginaryPaths, self._imaginaryJsonPaths)]
+            self.real: List[ImageWithSideCar] = [ImageWithSideCar(imagePath=fp, jsonPath=jp, modality="megre") for fp, jp in zip(self._realPaths, self._realJsonPaths)]
+            self.imaginary: List[ImageWithSideCar] = [ImageWithSideCar(imagePath=fp, jsonPath=jp, modality="megre") for fp, jp in zip(self._imaginaryPaths, self._imaginaryJsonPaths)]
             self.echoNumber = len(self.real)
             self.echoTimes = [real.getAttribute("EchoTime") for real in self.real]
             if self.echoNumber is None or self.echoTimes is None:
@@ -470,7 +470,7 @@ class DWI():
                         f.write(str(inputDirectory) + ", no reverse phase encoding" + "\n")
                 return
 
-            self.image = ImageWithSideCar(imagePath=images4d_filepaths[0], jsonPath=sidecar_filepaths[0])
+            self.image = ImageWithSideCar(imagePath=images4d_filepaths[0], jsonPath=sidecar_filepaths[0], modality="dwi")
             self.bval = Path(bval_filepaths[0], shouldExist=True)
             self.bvec = Path(bvec_filepaths[0], shouldExist=True)
             self.image_reverse = None
@@ -483,17 +483,17 @@ class DWI():
             l0 = sum([len(line.split(" ")) for line in open(bval_filepaths[0])])
             l1 = sum([len(line.split(" ")) for line in open(bval_filepaths[1])])
             if l0 > l1:
-                self.image = ImageWithSideCar(imagePath=images4d_filepaths[0], jsonPath=sidecar_filepaths[0])
+                self.image = ImageWithSideCar(imagePath=images4d_filepaths[0], jsonPath=sidecar_filepaths[0], modality="dwi")
                 self.bval = Path(bval_filepaths[0], shouldExist=True)
                 self.bvec = Path(bvec_filepaths[0], shouldExist=True)
-                self.image_reverse = ImageWithSideCar(imagePath=images4d_filepaths[1], jsonPath=sidecar_filepaths[1])
+                self.image_reverse = ImageWithSideCar(imagePath=images4d_filepaths[1], jsonPath=sidecar_filepaths[1], modality="dwi")
                 self.bval_reverse = Path(bval_filepaths[1], shouldExist=True)
                 self.bvec_reverse = Path(bvec_filepaths[1], shouldExist=True)
             elif l1 > l0:
-                self.image = ImageWithSideCar(imagePath=images4d_filepaths[1], jsonPath=sidecar_filepaths[1])
+                self.image = ImageWithSideCar(imagePath=images4d_filepaths[1], jsonPath=sidecar_filepaths[1], modality="dwi")
                 self.bval = Path(bval_filepaths[1], shouldExist=True)
                 self.bvec = Path(bvec_filepaths[1], shouldExist=True)
-                self.image_reverse = ImageWithSideCar(imagePath=images4d_filepaths[0], jsonPath=sidecar_filepaths[0])
+                self.image_reverse = ImageWithSideCar(imagePath=images4d_filepaths[0], jsonPath=sidecar_filepaths[0], modality="dwi")
                 self.bval_reverse = Path(bval_filepaths[0], shouldExist=True)
                 self.bvec_reverse = Path(bvec_filepaths[0], shouldExist=True)
             else:

@@ -28,7 +28,7 @@ class PathDictPETMK6240(PathCollection):
                                      fileExtensionGlob=".json"
                                      )
 
-            self.PETMK6240 = ImageWithSideCar(imagePath=PETMK6240File, jsonPath=jsonFile)
+            self.PETMK6240 = ImageWithSideCar(imagePath=PETMK6240File, jsonPath=jsonFile, modality="pet_mk6240")
 
     class Bids_processed(PathCollection):
         def __init__(self, filler, basepaths: PathBase, sub, ses, nameFormatter, basename):

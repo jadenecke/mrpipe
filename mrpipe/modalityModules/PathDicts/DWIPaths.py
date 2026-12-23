@@ -38,7 +38,7 @@ class PathDictDWI(PathCollection):
             self.denoised = self.basename + "_dns.mif"
             self.degibbs = self.basename + "_dns_dgbs.mif"
             self.firstb0 = self.basename + "_firstb0.nii.gz"
-            self.degibbs_nifti = ImageWithSideCar(self.basename + "_dns_dgbs.nii.gz", self.basename + "_dns_dgbs.json", cleanup=True)
+            self.degibbs_nifti = ImageWithSideCar(self.basename + "_dns_dgbs.nii.gz", self.basename + "_dns_dgbs.json", cleanup=True, modality="dwi")
             self.degibbs_bval = self.basename + "_dns_dgbs.bval"
             self.degibbs_bvec = self.basename + "_dns_dgbs.bvec"
             self.meanb0 = self.basename + "_meanb0.nii.gz"

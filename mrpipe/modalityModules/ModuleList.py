@@ -10,6 +10,7 @@ import mrpipe.modalityModules.PETPI2620 as PETPI2620
 import mrpipe.modalityModules.PETFMM as PETFMM
 import mrpipe.modalityModules.PETFDG as PETFDG
 import mrpipe.modalityModules.PETPIB as PETPIB
+import mrpipe.modalityModules.RSFMRI as RSFMRI
 import yaml
 
 from mrpipe.modalityModules import DWI
@@ -56,6 +57,11 @@ class ProcessingModuleConfig:
         self.DWI_base = True
         self.DWI_dti_wmh = True
         self.DWI_msmt = True
+        self.RSFMRI_base_withT1w = True
+        self.RSFMRI_ToT1wMNI_1mm = False
+        self.RSFMRI_ToT1wMNI_1p5mm = False
+        self.RSFMRI_ToT1wMNI_2mm = True
+        self.RSFMRI_ToT1wMNI_3mm = False
 
     def to_yaml(self, file_path):
         with open(file_path, 'w') as file:
@@ -162,6 +168,18 @@ class ProcessingModuleConfig:
             moduleList["DWI_dti_wmh"] = DWI.DWI_dti_wmh
         if self.DWI_msmt:
             moduleList["DWI_msmt"] = DWI.DWI_msmt
+
+        #rs-fMRI
+        if self.RSFMRI_base_withT1w:
+            moduleList["RSFMRI_base_withT1w"] = RSFMRI.RSFMRI_base_withT1w
+        if self.RSFMRI_ToT1wMNI_1mm:
+            moduleList["RSFMRI_ToT1wMNI_1mm"] = RSFMRI.RSFMRI_ToT1wMNI_1mm
+        if self.RSFMRI_ToT1wMNI_1p5mm:
+            moduleList["RSFMRI_ToT1wMNI_1p5mm"] = RSFMRI.RSFMRI_ToT1wMNI_1p5mm
+        if self.RSFMRI_ToT1wMNI_2mm:
+            moduleList["RSFMRI_ToT1wMNI_2mm"] = RSFMRI.RSFMRI_ToT1wMNI_2mm
+        if self.RSFMRI_ToT1wMNI_3mm:
+            moduleList["RSFMRI_ToT1wMNI_3mm"] = RSFMRI.RSFMRI_ToT1wMNI_3mm
 
         return moduleList
 

@@ -1974,7 +1974,13 @@ class Pipe:
             items = []  # tuples of (series_component, ImageWithSideCar, extra)
             # for series_component, iwsc in bids.__dict__.items():
             if isinstance(iwsc, ImageWithSideCar):
-                items.append((series_component, iwsc, {}))
+                if iwsc.modality == "rsfmri":
+                    items.append((series_component, iwsc, {
+                        "hasSliceTiming": iwsc.hasAttribute("SliceTiming"),
+                    }))
+
+                else:
+                    items.append((series_component, iwsc, {}))
             elif isinstance(iwsc, MEGRESeries):
                 # add magnitude and phase series separately
                 for mag in getattr(iwsc, "magnitude", []) or []:
@@ -2006,6 +2012,9 @@ class Pipe:
                         "nb0s_reverse": iwsc.nb0s_reverse,
                         "totalReadoutTime_reverse": iwsc.TotalReadoutTime_reverse,
                     }))
+
+
+
 
             if not items:
                 return None

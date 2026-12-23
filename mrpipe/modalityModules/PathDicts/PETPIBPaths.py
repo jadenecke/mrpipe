@@ -28,7 +28,7 @@ class PathDictPETPIB(PathCollection):
                                      fileExtensionGlob=".json"
                                      )
 
-            self.PETPIB = ImageWithSideCar(imagePath=PETPIBFile, jsonPath=jsonFile)
+            self.PETPIB = ImageWithSideCar(imagePath=PETPIBFile, jsonPath=jsonFile, modality="pet_pib")
 
     class Bids_processed(PathCollection):
         def __init__(self, filler, basepaths: PathBase, sub, ses, nameFormatter, basename):

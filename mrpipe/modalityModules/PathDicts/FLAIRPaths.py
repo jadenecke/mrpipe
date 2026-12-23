@@ -39,7 +39,7 @@ class PathDictFLAIR(PathCollection):
                                       )
 
 
-            self.flair = ImageWithSideCar(imagePath=flairFile, jsonPath=jsonFile)
+            self.flair = ImageWithSideCar(imagePath=flairFile, jsonPath=jsonFile, modality="flair")
 
 
     class Bids_processed(PathCollection):

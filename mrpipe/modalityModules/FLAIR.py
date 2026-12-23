@@ -241,8 +241,7 @@ class FLAIR_base_withT1w(ProcessingModule):
             taskList=[FSLStats(infile=session.subjectPaths.flair.bids_processed.WMHMask,
                                output=session.subjectPaths.flair.bids_statistics.WMHVolNative,
                                options=["-V"],
-                               session=session) for session in self.sessions],
-            cpusPerTask=3), env=self.envs.envFSL)
+                               session=session) for session in self.sessions]), env=self.envs.envFSL)
 
         self.flair_StatsNative_WMHCount = PipeJobPartial(name="FLAIR_StatsNative_WMHCount", job=SchedulerPartial(
             taskList=[CCStats(infile=session.subjectPaths.flair.bids_processed.WMHMask,

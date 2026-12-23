@@ -27,7 +27,7 @@ class PathDictPETAV45(PathCollection):
                                      nameFormatter=nameFormatter, sub=sub, ses=ses,
                                      fileExtensionGlob=".json"
                                      )
-            self.PETAV45 = ImageWithSideCar(imagePath=PETAV45File, jsonPath=jsonFile)
+            self.PETAV45 = ImageWithSideCar(imagePath=PETAV45File, jsonPath=jsonFile, modality="pet_av45")
 
     class Bids_processed(PathCollection):
         def __init__(self, filler, basepaths: PathBase, sub, ses, nameFormatter, basename):
